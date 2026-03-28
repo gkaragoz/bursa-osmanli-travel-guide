@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bursa Günübirlik Gezi Rotası — 28 Mart 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --emerald:#1B4332;--sage:#2D6A4F;--mint:#40916C;--leaf:#52B788;
+  --cream:#FDF8F0;--sand:#F5ECD7;--warm:#E8D5B7;--gold:#C9A96E;
+  --charcoal:#2C2C2C;--ink:#1A1A1A;--smoke:#6B6B6B;--mist:#A0A0A0;
+  --ruby:#8B2500;--terracotta:#C2703E;
+  --font-display:'Playfair Display',serif;
+  --font-heading:'Cormorant Garamond',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--cream);color:var(--charcoal);font-family:var(--font-body);line-height:1.7;overflow-x:hidden}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--emerald);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat}
+.hero-content{position:relative;z-index:2;text-align:center;padding:2rem;max-width:800px}
+.hero-tag{font-family:var(--font-body);font-size:.75rem;letter-spacing:6px;text-transform:uppercase;color:var(--leaf);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero h1{font-family:var(--font-display);font-size:clamp(3.5rem,8vw,7rem);font-weight:900;color:#fff;line-height:1;margin-bottom:.5rem;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero h2{font-family:var(--font-heading);font-size:clamp(1.2rem,3vw,1.8rem);font-weight:400;font-style:italic;color:var(--warm);margin-bottom:2rem;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-date{display:inline-flex;align-items:center;gap:.75rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:100px;padding:.75rem 2rem;color:#fff;font-size:.85rem;letter-spacing:1px;backdrop-filter:blur(10px);opacity:0;animation:fadeUp .8s .9s forwards}
+.hero-date span{color:var(--gold);font-weight:700}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.4);font-size:.7rem;letter-spacing:3px;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* OVERVIEW */
+.overview{max-width:900px;margin:0 auto;padding:5rem 2rem;text-align:center}
+.overview h3{font-family:var(--font-heading);font-size:2rem;font-weight:600;color:var(--emerald);margin-bottom:1.5rem}
+.overview p{font-size:1.05rem;color:var(--smoke);max-width:700px;margin:0 auto 2rem}
+.stats{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.stat{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:1.5rem 2rem;min-width:140px;box-shadow:0 2px 20px rgba(0,0,0,.04)}
+.stat-num{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--emerald)}
+.stat-label{font-size:.75rem;color:var(--mist);letter-spacing:1px;text-transform:uppercase;margin-top:.25rem}
+
+/* TIMELINE */
+.timeline-section{background:var(--sand);padding:5rem 0}
+.timeline{max-width:1100px;margin:0 auto;padding:0 2rem;position:relative}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,transparent,var(--gold),var(--sage),var(--gold),transparent);transform:translateX(-50%)}
+.section-title{text-align:center;margin-bottom:4rem}
+.section-title h2{font-family:var(--font-display);font-size:clamp(2rem,5vw,3rem);font-weight:800;color:var(--emerald)}
+.section-title p{font-family:var(--font-heading);font-style:italic;color:var(--smoke);font-size:1.1rem;margin-top:.5rem}
+
+.stop{display:grid;grid-template-columns:1fr 80px 1fr;gap:0;margin-bottom:4rem;align-items:start}
+.stop:nth-child(even) .stop-content{grid-column:3;text-align:left}
+.stop:nth-child(even) .stop-empty{grid-column:1}
+.stop:nth-child(odd) .stop-content{grid-column:1;text-align:right}
+.stop:nth-child(odd) .stop-empty{grid-column:3}
+.stop-marker{grid-column:2;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.stop-dot{width:48px;height:48px;border-radius:50%;background:var(--emerald);border:4px solid var(--sand);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:1rem;box-shadow:0 4px 20px rgba(27,67,50,.25)}
+.stop-time-badge{margin-top:.5rem;font-size:.65rem;font-weight:700;letter-spacing:1px;color:var(--sage);white-space:nowrap}
+
+.stop-content{padding:0 2rem}
+.stop-phase{font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--terracotta);margin-bottom:.5rem}
+.stop-name{font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--ink);margin-bottom:.25rem}
+.stop-subtitle{font-family:var(--font-heading);font-style:italic;color:var(--smoke);font-size:1rem;margin-bottom:1rem}
+.stop-body{font-size:.92rem;line-height:1.8;color:var(--charcoal)}
+.stop-body p{margin-bottom:1rem}
+
+.stop-detail{background:#fff;border-radius:16px;padding:1.5rem;margin-top:1.25rem;border:1px solid rgba(0,0,0,.05);box-shadow:0 2px 15px rgba(0,0,0,.03)}
+.stop-detail h4{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--sage);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.stop-detail p,.stop-detail li{font-size:.85rem;line-height:1.7;color:var(--smoke)}
+.stop-detail ul{list-style:none;padding:0}
+.stop-detail ul li{padding:.3rem 0;padding-left:1.2rem;position:relative}
+.stop-detail ul li::before{content:'◆';position:absolute;left:0;color:var(--leaf);font-size:.5rem;top:.55rem}
+
+.historian-note{background:linear-gradient(135deg,var(--emerald),#234E3B);color:#fff;border-radius:16px;padding:1.5rem;margin-top:1.25rem;position:relative;overflow:hidden}
+.historian-note::before{content:'🏛';position:absolute;top:.75rem;right:1rem;font-size:1.5rem;opacity:.3}
+.historian-note h4{font-family:var(--font-heading);font-size:.95rem;font-weight:700;color:var(--leaf);margin-bottom:.5rem}
+.historian-note p{font-size:.85rem;line-height:1.7;color:rgba(255,255,255,.85)}
+
+.food-tip{background:linear-gradient(135deg,#FFF8F0,#FFF0E0);border:1px solid var(--warm);border-radius:16px;padding:1.5rem;margin-top:1.25rem}
+.food-tip h4{font-family:var(--font-heading);font-size:.95rem;font-weight:700;color:var(--terracotta);margin-bottom:.5rem}
+.food-tip p,.food-tip li{font-size:.85rem;line-height:1.7;color:var(--charcoal)}
+
+.transport-info{display:flex;gap:.75rem;align-items:center;background:rgba(82,183,136,.08);border:1px solid rgba(82,183,136,.15);border-radius:12px;padding:.75rem 1rem;margin-top:1rem;font-size:.8rem;color:var(--sage)}
+.transport-info strong{color:var(--emerald)}
+
+/* TIPS SECTION */
+.tips{max-width:900px;margin:0 auto;padding:5rem 2rem}
+.tips h2{font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--emerald);text-align:center;margin-bottom:2rem}
+.tips-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem}
+.tip-card{background:#fff;border-radius:16px;padding:1.5rem;border:1px solid rgba(0,0,0,.06);box-shadow:0 2px 20px rgba(0,0,0,.03);transition:transform .2s,box-shadow .2s}
+.tip-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.tip-card h4{font-family:var(--font-heading);font-size:1.1rem;font-weight:700;color:var(--sage);margin-bottom:.5rem}
+.tip-card p{font-size:.85rem;color:var(--smoke);line-height:1.7}
+
+/* FOOTER */
+footer{background:var(--ink);color:rgba(255,255,255,.5);text-align:center;padding:3rem 2rem;font-size:.8rem}
+footer strong{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .timeline::before{left:24px}
+  .stop{grid-template-columns:48px 1fr;gap:0}
+  .stop-marker{grid-column:1;grid-row:1}
+  .stop-content{grid-column:2!important;text-align:left!important;padding:0 0 0 1.5rem}
+  .stop-empty{display:none}
+  .stop-dot{width:40px;height:40px;font-size:.85rem}
+  .stop-name{font-size:1.3rem}
+  .stats{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Günübirlik Gezi Rotası</div>
+    <h1>BURSA</h1>
+    <h2>Osmanlı'nın İlk Başkentinde Bir Gün</h2>
+    <div class="hero-date">
+      <span>28 Mart 2026</span> · Cumartesi · İstanbul → Bursa → İstanbul
+    </div>
+  </div>
+  <div class="hero-scroll">↓ keşfet</div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <h3>Rota Özeti</h3>
+  <p>Sabah 09:00'da İstanbul'dan yola çıkıp gece yarısına kadar sürecek bu rota, 700 yıllık Osmanlı mirasını, efsanevi lezzetleri ve nefes kesen manzaraları tek bir güne sığdırır.</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">10</div><div class="stat-label">Durak</div></div>
+    <div class="stat"><div class="stat-num">15</div><div class="stat-label">Saat</div></div>
+    <div class="stat"><div class="stat-num">~250</div><div class="stat-label">km Yol</div></div>
+    <div class="stat"><div class="stat-num">700</div><div class="stat-label">Yıl Tarih</div></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+<div class="timeline">
+  <div class="section-title">
+    <h2>Kronolojik Rota</h2>
+    <p>Sabah 09:00 — Gece 00:00</p>
+  </div>
+
+  <!-- STOP 0: YOLCULUK -->
+  <div class="stop">
+    <div class="stop-content">
+      <div class="stop-phase">Yolculuk</div>
+      <div class="stop-name">İstanbul → Bursa</div>
+      <div class="stop-subtitle">Arabayla ~2–2.5 saat</div>
+      <div class="stop-body">
+        <p>Sabah 09:00'da İstanbul'dan hareket. Osmangazi Köprüsü (Yalova yönü) veya Yalova Feribotu + kara yolu tercih edilebilir. Köprü rotası daha hızlıdır (~2 saat), feribot rotası daha ekonomiktir (~2.5 saat). Tahmini Bursa varış: 11:00-11:30.</p>
+      </div>
+      <div class="transport-info">
+        <strong>🚗 Rota:</strong> İstanbul → Osmangazi Köprüsü → Bursa/Yıldırım (Cumalıkızık) · HGS/OGS gerekli
+      </div>
+    </div>
+    <div class="stop-marker">
+      <div class="stop-dot" style="background:var(--smoke)">→</div>
+      <div class="stop-time-badge">09:00</div>
+    </div>
+    <div class="stop-empty"></div>
+  </div>
+
+  <!-- STOP 1: CUMALIKIZIK -->
+  <div class="stop">
+    <div class="stop-empty"></div>
+    <div class="stop-marker">
+      <div class="stop-dot">1</div>
+      <div class="stop-time-badge">11:00–13:00</div>
+    </div>
+    <div class="stop-content">
+      <div class="stop-phase">Sabah · Kahvaltı & Köy Gezisi</div>
+      <div class="stop-name">Cumalıkızık Köyü</div>
+      <div class="stop-subtitle">UNESCO Dünya Mirası · Osmanlı'nın ayakta kalan en eski sivil yerleşimi</div>
+      <div class="stop-body">
+        <p>14. yüzyılın başında Oğuz Türklerinin Kızık boyunun kurduğu bu köy, 1339 tarihli Orhan Gazi Vakfiyesi'nde "Kızık Şıhlar" adıyla geçer. Yaklaşık 270 evin 180'i hâlâ kullanılmakta; 133'ü tescilli yapıdır. 2014'te "Osmanlı İmparatorluğu'nun Doğuşu" başlığıyla UNESCO listesine alınmıştır.</p>
+        <p>Evler iki-üç katlıdır: moloz taş zemin kat (ahır/kiler), ahşap çatma teknikli üst katlar ve sokağa uzanan cumbalı çıkmalar. Kapı tokmakları erkek ve kadın ziyaretçi için farklı sesler çıkaracak şekilde tasarlanmıştır. Sarı, mavi, pembe ve beyaz cephe renkleri doğal pigmentlerden elde edilirdi.</p>
+      </div>
+
+      <div class="food-tip">
+        <h4>🍳 Kahvaltı Durağı</h4>
+        <p><strong>Kadıefendi Konağı</strong> veya <strong>Narlı Bahçe</strong>'de köy serpme kahvaltısı. Dağ çileği, ahududu ve cennet hurması reçelleri; el açması gözlemeler; köy yumurtası; karakovan balı ve semaver çayı. Kişi başı ~200-300₺.</p>
+      </div>
+
+      <div class="stop-detail">
+        <h4>📍 Kaçırılmaması Gerekenler</h4>
+        <ul>
+          <li><strong>Cin Aralığı Sokağı</strong> — 60 cm genişliğindeki dar sokak. Kurtuluş Savaşı'nda Öksüz Ali'nin köylüleri Yunan askerlerinden kurtardığı gizli geçit. Efsaneye göre askerler "Burada cinler kaçmış olmalı" demiş.</li>
+          <li><strong>Kandillikler</strong> — Ev duvarlarındaki küçük nişler, Osmanlı sokak aydınlatma sistemi.</li>
+          <li><strong>Arnavut kaldırımlı sokaklar</strong> — Savunma amaçlı kıvrımlı tasarım.</li>
+          <li><strong>Hediyelik alımı</strong> — El yapımı reçel, erişte, kestane; mevsimine göre ahududu ve böğürtlen.</li>
+        </ul>
+      </div>
+
+      <div class="historian-note">
+        <h4>Tarihçinin Notu</h4>
+        <p>Yedi Kızık köyünden beşi bugün hâlâ ayaktadır: Cumalıkızık, Hamamlıkızık, Derekızık, Fidyekızık ve Değirmenlikızık. Efsaneye göre Ertuğrul Gazi, Kızık beyinin 7 oğlunu Karakeçili kızlarıyla evlendirerek barışı pekiştirmiş; her oğul ayrı bir köy kurmuştur. 2002-2005'te Kınalı Kar dizisi burada çekilmiş ve köy ulusal üne kavuşmuştur.</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚗 Sonraki durağa:</strong> Cumalıkızık → Merkez (İskender) · ~15 dk arabayla
+      </div>
+    </div>
+  </div>
+
+  <!-- STOP 2: İSKENDER -->
+  <div class="stop">
+    <div class="stop-content">
+      <div class="stop-phase">Öğle · Lezzet Durağı</div>
+      <div class="stop-name">İskender Kebabı</div>
+      <div class="stop-subtitle">1867'den beri — Döner kebabın doğum yeri</div>
+      <div class="stop-body">
+        <p>1867'de Kayhan Çarşısı'nda İskender Efendi (Mehmet oğlu İskender), eti yatay şişten dikey şişe geçirip kömür ateşinde döndürerek pişirme fikrini devrime dönüştürdü. İnce kesilen et, kızarmış pide üzerine dizildi; domates sosu, tava yoğurdu ve kızgın tereyağıyla buluşturuldu. Bursa İskender Kebabı böyle doğdu.</p>
+        <p>İskenderoğlu ailesinin üç kolu bugün ayrı markalarla faaliyet gösteriyor. Mavi Dükkan (Cevat İskenderoğlu varisleri), İskender Efendi Konağı (Yavuz İskenderoğlu) ve Ünlü Cadde şubesi. 2002'de İskender kebap "tanınmış marka" ilan edilmiştir — gıda sektöründe bir ilk.</p>
+      </div>
+
+      <div class="food-tip">
+        <h4>🥩 Mekan Seçenekleri</h4>
+        <ul>
+          <li><strong>Kebapçı İskender (Mavi Dükkan)</strong> — Atatürk Cad. No:60. Orijinal mekan, 1867'den beri. 40 kişilik, 45-60 dk sıra. 12:00-20:00. Smithsonian'da 1936 fotoğrafı saklanan efsane dükkan.</li>
+          <li><strong>Uludağ Kebapçısı Cemal & Cemil Usta</strong> — Uluyol Şirin Sok. No:12. 1964'ten beri. Nurettin İskenderoğlu'nun yanında 15 yıl çıraklık yapmış Cemal Usta'nın mekânı. Daha az sıra, samimi ortam.</li>
+          <li><strong>Kebapçı İskender Efendi Konağı</strong> — Botanik Park. Osmanlı konağı atmosferi, geniş alan. Kendi üretimi şıra mutlaka denensin.</li>
+        </ul>
+        <p style="margin-top:.75rem"><strong>İpucu:</strong> Yanında mutlaka <strong>şıra</strong> için — Manisa'nın siyah üzümlerinden yapılan, düşük alkollü geleneksel üzüm suyu.</p>
+      </div>
+
+      <div class="historian-note">
+        <h4>Tarihçinin Notu</h4>
+        <p>İskender Efendi'nin torunu Cevat İskenderoğlu, 1930'larda Kayhan'dan Atatürk Caddesi'ne taşınarak Mavi Dükkan'ı açtı. 70 yılı aşkın bizzat çalıştı. 1936'da Rus fotoğrafçı Nicholas V. Artamanoff'un çektiği dükkan fotoğrafı bugün Smithsonian Enstitüsü'nde saklanmaktadır. "Döner kebabın gerçek mucidi" tartışması hâlâ sürer — İngiliz fotoğrafçı James Robertson'ın 1853-1855 arası fotoğrafları, İskender'den bile önce dikey şiş varlığını belgeler.</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚶 Sonraki durağa:</strong> İskender → Ulu Cami · ~5 dk yürüyüş (merkezdeyseniz)
+      </div>
+    </div>
+    <div class="stop-marker">
+      <div class="stop-dot">2</div>
+      <div class="stop-time-badge">13:15–14:15</div>
+    </div>
+    <div class="stop-empty"></div>
+  </div>
+
+  <!-- STOP 3: ULU CAMİ -->
+  <div class="stop">
+    <div class="stop-empty"></div>
+    <div class="stop-marker">
+      <div class="stop-dot">3</div>
+      <div class="stop-time-badge">14:15–14:45</div>
+    </div>
+    <div class="stop-content">
+      <div class="stop-phase">Öğleden Sonra · Tarih</div>
+      <div class="stop-name">Ulu Cami</div>
+      <div class="stop-subtitle">1396-1399 · Yıldırım Bayezid'in Niğbolu adağı</div>
+      <div class="stop-body">
+        <p>25 Eylül 1396'da Niğbolu'da Avrupa'nın en büyük Haçlı ordusunu yenen Yıldırım Bayezid, "zafer olursa 20 cami yaptıracağım" adağını damadı Emir Sultan'ın tavsiyesiyle tek bir camiye 20 kubbe kondurarak yerine getirdi. Mimar Ali Neccar'ın (Koca Mimar Ali Neccar) eseri olan cami, 55×69m ölçüleriyle 3.165 m² iç alana ve ~5.000 kişi kapasitesine sahiptir.</p>
+        <p>20 kubbe 4×5 ızgarada düzenlenmiş, 12 haçvari paye üzerine oturmaktadır. Merkez kubbe (orijinalde açık) altında 16 köşeli mermer şadırvan yer alır — yağmur suyu doğrudan içine düşer. 192 hat eseri, 41 hattat tarafından 13 farklı yazı stilinde icra edilmiştir. Evliya Çelebi "Bursa'nın Ayasofyası" demiştir.</p>
+      </div>
+
+      <div class="stop-detail">
+        <h4>🔍 Dikkat Edilecekler</h4>
+        <ul>
+          <li><strong>Kündekari Minber</strong> — Ceviz ağacından, çivi/tutkal kullanılmadan geçme tekniğiyle yapılmış. 6.666 parça (Kur'an ayet sayısı). Doğu yüzünde güneş sistemi, batı yüzünde Samanyolu galaksisi temsili. Antepli Hacı Mehmed eseri (1399).</li>
+          <li><strong>İç Şadırvan</strong> — Dünyada nadir, cami içi su öğesi. 33 çanaktan akan su tasavvufi sembol.</li>
+          <li><strong>Hat Yazıları</strong> — Sultan II. Mahmud, Kazasker Mustafa İzzet Efendi ve Sami Efendi'nin eserleri dahil 192 eser.</li>
+          <li><strong>İlk imam Süleyman Çelebi</strong> — Ünlü "Mevlid" şairinin burada görev yaptığını bilin.</li>
+        </ul>
+      </div>
+
+      <div class="historian-note">
+        <h4>Tarihçinin Notu</h4>
+        <p>1402'de Timur'un orduları Bursa'yı yağmaladığında cami ahıra çevrilmiş, ardından samanla doldurup ateşe verilmiş, 1413'te Karamanoğulları ikinci kez yakmıştır. 28 Şubat 1855'teki 7,5 büyüklüğündeki depremde ("Kıyamet-i Suğra") kubbelerin çoğu çökmüş, minareler yıkılmıştır. Sadrazam Fuad Paşa "Eyvah, Osmanlı'nın dibacesi yıkıldı!" demiştir. Onarım Fransız mimar Léon Parvillée gözetiminde yapılmıştır.</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚶 Sonraki durağa:</strong> Ulu Cami → Koza Han · ~2 dk yürüyüş (yan yana)
+      </div>
+    </div>
+  </div>
+
+  <!-- STOP 4: KOZA HAN -->
+  <div class="stop">
+    <div class="stop-content">
+      <div class="stop-phase">Öğleden Sonra · Kültür & Alışveriş</div>
+      <div class="stop-name">Koza Han</div>
+      <div class="stop-subtitle">1491 · İpek Yolu'nun Bursa durağı</div>
+      <div class="stop-body">
+        <p>Sultan II. Bayezid'in emriyle 1491'de tamamlanan Koza Han, ipek kozalarının alınıp satıldığı ticaret merkezi olarak inşa edildi. 45,9×37,5m boyutlarında, 2 katlı, toplam 104 odalı yapının avlusunda sekizgen mescit yükselir. Geliri İstanbul'daki Bayezid Külliyesi'ni finanse ediyordu.</p>
+        <p>14-16. yüzyıllarda Bursa'ya yılda yaklaşık 120 metrik ton ham ipek giriyordu. Cenevizli, Floransalı (Medici ailesinin temsilcisi dahil) ve Venedikli tüccarlar burada sürekli ofis tutuyordu. Prof. Halil İnalcık'ın ifadesiyle "Bursa'nın dünya pazarı olarak yükselişi, Osmanlı gücünün ekonomik temelini oluşturmuştur."</p>
+      </div>
+
+      <div class="food-tip">
+        <h4>☕ Mola Önerisi</h4>
+        <p>Avludaki çınar gölgesinde <strong>tarçınlı salep</strong> veya <strong>isli Bursa kahvesi</strong> için. İsli kahve, bitişikteki <strong>Fidan Han</strong>'da (1890'lardan beri) Erzurumlu Esat Efendi'nin başlattığı gelenekle, 12 bitki özütünden közde pişirilir — telvesi çökmez. İpek eşarp veya kumaş hediye alışverişi için üst kat dükkânları.</p>
+      </div>
+
+      <div class="historian-note">
+        <h4>Tarihçinin Notu</h4>
+        <p>Osmanlı çarşı sistemi üç katmanlıdır: Bedesten (altın, mücevher — güvenli kasa), Arasta (külliyeye gelir sağlayan dükkân sırası), Han (tüccar konaklama ve ticaret). Koza Han çevresinde Pirinç Han (1508, bakır ticareti), Fidan Han (baharat/itriyat) ve Emir Han (Orhan Gazi dönemi, en eski Osmanlı hanı) yer alır.</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚶 Sonraki durağa:</strong> Koza Han → Tophane · ~10 dk yürüyüş (yokuş yukarı)
+      </div>
+    </div>
+    <div class="stop-marker">
+      <div class="stop-dot">4</div>
+      <div class="stop-time-badge">14:45–15:15</div>
+    </div>
+    <div class="stop-empty"></div>
+  </div>
+
+  <!-- STOP 5: TOPHANE -->
+  <div class="stop">
+    <div class="stop-empty"></div>
+    <div class="stop-marker">
+      <div class="stop-dot">5</div>
+      <div class="stop-time-badge">15:30–16:00</div>
+    </div>
+    <div class="stop-content">
+      <div class="stop-phase">Öğleden Sonra · Panorama</div>
+      <div class="stop-name">Tophane & Osmangazi Türbesi</div>
+      <div class="stop-subtitle">Osmanlı'nın kuruluş noktası · Şehrin en güzel manzarası</div>
+      <div class="stop-body">
+        <p>Bursa Kalesi'nin ilk tahkimatı MÖ 188 civarında Kartacalı Hannibal'ın tavsiyesiyle yapılmıştır. 1302'den itibaren Osman Gazi'nin başlattığı kuşatma, oğlu Orhan'ın 6 Nisan 1326'da kaleyi devralmasıyla sonuçlandı. Osman Gazi'nin ünlü vasiyeti: "Ey oğul, beni şol gümüşlü kümbete koyasın" — bu "gümüşlü kümbet" bir Bizans şapeliydi.</p>
+        <p>Osmangazi ve Orhangazi türbeleri 1855 depreminde ağır hasar görmüş, 1863'te Sultan Abdülaziz döneminde yeniden inşa edilmiştir. 33 metre yüksekliğindeki Saat Kulesi (1904-05) 400 kg Belçika yapımı mekanik saati barındırır. Seyir terası Bursa'nın en iyi panoramik manzara noktasıdır.</p>
+      </div>
+
+      <div class="stop-detail">
+        <h4>📍 Dikkat Edilecekler</h4>
+        <ul>
+          <li><strong>Osmangazi Türbesi</strong> — Sekizgen planlı, 17 sanduka. Sedef kakmalı pirinç parmaklıklar.</li>
+          <li><strong>Orhangazi Türbesi</strong> — Zemininde Bizans Aya İlyas Kilisesi'nden kalma mozaikler. 2014 restorasyonunda sandukada kurşun deliği bulunmuştur (Yunan işgali izi).</li>
+          <li><strong>Saat Kulesi</strong> — 89 basamak, 4 saat kadranı. Ramazan topları yüzyıllarca buradan atılmıştır.</li>
+          <li><strong>Manzara Terası</strong> — Gün batımına yakın saatlerde fotoğraf için ideal. Bursa ovası + Uludağ panoraması.</li>
+        </ul>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚗 Sonraki durağa:</strong> Tophane → Yeşil Cami · ~5 dk arabayla veya 15 dk yürüyüş
+      </div>
+    </div>
+  </div>
+
+  <!-- STOP 6: YEŞİL CAMİ & TÜRBE -->
+  <div class="stop">
+    <div class="stop-content">
+      <div class="stop-phase">İkindi · Sanat & Tarih</div>
+      <div class="stop-name">Yeşil Cami & Yeşil Türbe</div>
+      <div class="stop-subtitle">1419-1424 · Fetret Devri'nin ardından diriliş anıtı</div>
+      <div class="stop-body">
+        <p>1402'de Timur'un Bayezid'i esir almasıyla başlayan 11 yıllık Fetret Devri'nde (Osmanlı iç savaşı) dört şehzade taht kavgası verdi. Galip çıkan Çelebi Mehmed (I. Mehmet), "devletin ikinci kurucusu" olarak Yeşil Külliye'yi inşa ettirdi — mesajı açıktı: Osmanlı geri döndü.</p>
+        <p>Mimar Hacı İvaz Paşa'nın başyapıtı olan cami, "Bursa tipi" (ters-T planlı) caminin en olgun örneğidir. Çini bezemelerin baş sorumlusu Nakkaş Ali bin İlyas Ali, Timur tarafından 1402'de Semerkant'a götürülmüş, orada Timurid sanatını öğrenip döndükten sonra bu eserleri yaratmıştır. Mihrap 10,67m yüksekliğinde olup Osmanlı'nın ilk çini kaplı mihrabıdır.</p>
+      </div>
+
+      <div class="stop-detail">
+        <h4>🎨 Çini Sanatının Sırları</h4>
+        <ul>
+          <li><strong>Sıraltı tekniği</strong> — Pigmentler şeffaf sır öncesinde uygulanır; kalıcı bezeme sağlar.</li>
+          <li><strong>Sırüstü (cuerda seca)</strong> — Renkli sırlar mangan-balmumu karışımıyla ayrılır; pişirmede mum yanar, koyu kontur kalır.</li>
+          <li><strong>Rumi motifler</strong> — Selçuklu geleneği: soyut palmet ve kıvrık dal.</li>
+          <li><strong>Hatayi motifler</strong> — Timurid Herat etkisi: yarı natüralist çiçek (lotus, şakayık).</li>
+          <li><strong>Hünkâr Mahfili</strong> — Caminin en göz kamaştırıcı bölümü: tavan şemsesi, çini mozaik asma dalları.</li>
+        </ul>
+      </div>
+
+      <div class="historian-note">
+        <h4>Tarihçinin Notu</h4>
+        <p>Cami aslında hiçbir zaman tamamlanmadı — kuzey cephedeki kemer üzengikleri planlanan son cemaat yerinin inşa edilmediğini kanıtlar. Çelebi Mehmed, hayatında 20-24 muharebe yaşamış, vücudunda 40 yara izi taşıyordu. 1421'deki ani ölümünden sonra Hacı İvaz Paşa, ölümünü 42 gün gizleyerek II. Murad'ın Amasya'dan yetişmesini sağladı. İvaz Paşa sonradan gözden düşmüş, gözlerine mil çekilerek sürgün edilmiştir. Yeşil Türbe'nin turkuaz dış çinileri 1855 depreminde dökülmüş, 1864'te Kütahya çinileriyle yenilenmiştir.</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚶 Sonraki durağa:</strong> Yeşil Türbe → Irgandı Köprüsü · ~8 dk yürüyüş
+      </div>
+    </div>
+    <div class="stop-marker">
+      <div class="stop-dot">6</div>
+      <div class="stop-time-badge">16:15–16:45</div>
+    </div>
+    <div class="stop-empty"></div>
+  </div>
+
+  <!-- STOP 7: IRGANDI -->
+  <div class="stop">
+    <div class="stop-empty"></div>
+    <div class="stop-marker">
+      <div class="stop-dot">7</div>
+      <div class="stop-time-badge">17:00–17:20</div>
+    </div>
+    <div class="stop-content">
+      <div class="stop-phase">İkindi · Romantik Mola</div>
+      <div class="stop-name">Irgandı Köprüsü</div>
+      <div class="stop-subtitle">1442 · Osmanlı'nın Ponte Vecchio'su</div>
+      <div class="stop-body">
+        <p>1442'de ipek tüccarı Hoca Muslihiddin tarafından mimar Timurtaş'a yaptırılan bu köprü, Gökdere üzerinde 16 metre açıklıklı tek kemerli yapısıyla Osmanlı'nın bilinen tek çarşılı köprüsüdür. Orijinalinde üzerinde 32 dükkân, bir mescit, altında ahır bulunuyordu.</p>
+        <p>1855 depreminde dükkânlar yıkılmış, 1922'de çekilen Yunan kuvvetleri köprüyü dinamitle havaya uçurmuştur. 2004'te tarihî restitüsyona uygun 18 dükkânlı biçimde restore edilmiştir. Bugün ebru, hat, çini, seramik ve ahşap oyma atölyeleri ile kafeler barındırır.</p>
+      </div>
+
+      <div class="historian-note">
+        <h4>Tarihçinin Notu</h4>
+        <p>Dünyanın ender çarşılı köprüleri: Floransa Ponte Vecchio (1345), Venedik Rialto (1591, 24 dükkân) ve Erfurt Krämerbrücke (32 bina, Avrupa'nın en uzun yaşanan köprüsü). Irgandı, 1442 tarihiyle bu geleneğin en erken örneklerinden biridir.</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚗 Sonraki durağa:</strong> Irgandı → Teleferik İstasyonu · ~10 dk arabayla
+      </div>
+    </div>
+  </div>
+
+  <!-- STOP 8: TELEFERİK -->
+  <div class="stop">
+    <div class="stop-content">
+      <div class="stop-phase">Akşamüstü · Doğa & Manzara</div>
+      <div class="stop-name">Uludağ Teleferik</div>
+      <div class="stop-subtitle">Olympos Mysius · 2.543m · Tanrıların dağı</div>
+      <div class="stop-body">
+        <p>Antik adı Olympos Mysius olan Uludağ, mitolojiye göre tanrıların Truva Savaşı'nı izlediği dağdır. Bizans döneminde 28 manastıra ev sahipliği yapmış; keşiş Joannicius 94 yaşına kadar münzevi yaşamıştır. İsim 1925'te "Keşiş Dağı"ndan "Uludağ"a çevrilmiştir.</p>
+        <p>1963'te İsviçre Von Roll firması tarafından kurulan teleferik, 2014'te İtalyan Leitner firmasıyla yenilenmiştir. 9 km uzunluğuyla Türkiye'nin en uzun hattıdır; 140 kabin, 8'er yolcu. Teferrüç'ten Sarıalan'a (1.635m) çıkar. Gün batımı saatine denk getirin!</p>
+      </div>
+
+      <div class="stop-detail">
+        <h4>🏔 Sarıalan'da Yapılacaklar</h4>
+        <ul>
+          <li>Kısa doğa yürüyüşü (çam ormanları)</li>
+          <li>Gün batımında Bursa ovası + Marmara Denizi panoraması</li>
+          <li>Temiz dağ havasını ciğerlerinize çekin</li>
+          <li>1.308 bitki türü, boz ayı, altın kartal habitatı (milli park)</li>
+        </ul>
+        <p style="margin-top:.5rem;font-size:.8rem;color:var(--terracotta)"><strong>⚠️ Son biniş saatini telefonla teyit edin:</strong> 0444 6345 · Genelde 19:00'a kadar açık</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚗 Sonraki durağa:</strong> Teleferik → Merkez (Kafkas) · ~15 dk arabayla
+      </div>
+    </div>
+    <div class="stop-marker">
+      <div class="stop-dot">8</div>
+      <div class="stop-time-badge">17:30–19:30</div>
+    </div>
+    <div class="stop-empty"></div>
+  </div>
+
+  <!-- STOP 9: KESTANE ŞEKERİ -->
+  <div class="stop">
+    <div class="stop-empty"></div>
+    <div class="stop-marker">
+      <div class="stop-dot">9</div>
+      <div class="stop-time-badge">19:30–20:00</div>
+    </div>
+    <div class="stop-content">
+      <div class="stop-phase">Akşam · Tatlı Durağı</div>
+      <div class="stop-name">Kafkas Pastanesi & Kestane Şekeri</div>
+      <div class="stop-subtitle">1930'dan beri · Bursa'nın tatlı mirası</div>
+      <div class="stop-body">
+        <p>Osmanlı saray mutfağının Helvahane-i Hassa'sında (Mimar Sinan yapımı) 812 kişi çalışırdı. Bursa kestane şekerinin bugünkü formda üretimi 1900'lerin başında başlamıştır. Kafkas Pastanesi, Manastır (Bitola) doğumlu Ali Şakir Tatveren tarafından 1930'da kurulmuştur.</p>
+        <p>"Karyoka" (çikolata kaplı kestane şekeri) Yüksel Tatveren'in buluşudur. Halk deyişi: "Bursa'nın kestanesi, okka çeker beş tanesi." Firma bugün ABD, Fransa, Japonya'ya ihracat yapıyor. 2021'de coğrafi işaret tescili almıştır.</p>
+      </div>
+
+      <div class="food-tip">
+        <h4>🌰 Alınacaklar</h4>
+        <p>Kestane şekeri (sade, çikolatalı, fıstıklı, marron glacé), Kemalpaşa tatlısı, lokum çeşitleri. Hem yerinde tadın, hem kutu kutu hediye alın. Heykel'deki şube: Ressam Şefik Bursalı Cad. No:3.</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚶 Sonraki durağa:</strong> Kafkas → Cumhuriyet Caddesi · ~3 dk yürüyüş
+      </div>
+    </div>
+  </div>
+
+  <!-- STOP 10: CUMHURİYET CADDESİ -->
+  <div class="stop">
+    <div class="stop-content">
+      <div class="stop-phase">Gece · Son Gezinti</div>
+      <div class="stop-name">Cumhuriyet Caddesi & Gece Finali</div>
+      <div class="stop-subtitle">Nostaljik tramvay · Çınaraltı · Akşam lezzetleri</div>
+      <div class="stop-body">
+        <p>Bursa'nın "Beyoğlu"su olan Cumhuriyet Caddesi, trafiğe kapalı 270 dükkânlık canlı bir yürüyüş alanıdır. 1952 yapımı Alman Fuchs tramvaylarıyla çalışan nostaljik hat, Heykel-Çınarönü arasında 9 durakla seyreder. Heykeltıraş Nijat Sirel'in 12 ton kilden 4.000 kg bronza döktüğü Atatürk atlı heykeli (1931) caddenin kalbindedir.</p>
+        <p>Karagöz ve Hacivat geleneğinin Bursa kökeni efsanesi: demirci Karagöz ve duvarcı Hacivat, cami inşaatında nükteli sohbetleriyle işçileri oyalayınca idam edilmiş; pişman olan sultan, Şeyh Küşteri'nin gölge oyunu yaratmasıyla teselli bulmuştur.</p>
+      </div>
+
+      <div class="food-tip">
+        <h4>🍽 Akşam Lezzet Seçenekleri</h4>
+        <ul>
+          <li><strong>Cantık Pidesi</strong> — Kırım Tatarlarının göçüyle gelen, 1860'lardan beri Kayhan'da.</li>
+          <li><strong>Tahinli Pide</strong> — ~100 yıllık Bursa'ya özgü tatlı pide.</li>
+          <li><strong>Pideli Köfte</strong> — Osmanlı saray mutfağı kökenli, yalnızca Bursa'da yapılan eşsiz yemek. Kebapçı İdris (1937) en köklü temsilci.</li>
+          <li><strong>Petrov Coffee</strong> — Üçüncü dalga kahve, San Sebastian cheesecake, brownie.</li>
+          <li><strong>Bursa Simidi</strong> — İstanbul'dan farklı: sıcak pekmezleme yöntemi, daha çıtır. Abdal Simit Fırını (1969).</li>
+        </ul>
+      </div>
+
+      <div class="historian-note">
+        <h4>Tarihçinin Notu</h4>
+        <p>Bursa 8 Temmuz 1920'de Yunan kuvvetlerince işgal edilmiş; TBMM kürsüsü siyah örtüyle kaplanmıştır. 11 Eylül 1922'de kurtuluşta Ankara'ya çekilen telgraf: "Yeşil Bursa Al Sancağına kavuştu!" Siyah örtü ancak o zaman kaldırılmıştır. İnkaya çınarı 620 yaş, 35m boy, 1.500m² gölge ile Anadolu'nun en büyük ağaçlarındandır.</p>
+      </div>
+
+      <div class="transport-info">
+        <strong>🚗 Dönüş:</strong> Bursa → İstanbul · ~22:00'da yola çıkış · ~00:00 varış · Osmangazi Köprüsü rotası
+      </div>
+    </div>
+    <div class="stop-marker">
+      <div class="stop-dot">10</div>
+      <div class="stop-time-badge">20:00–22:00</div>
+    </div>
+    <div class="stop-empty"></div>
+  </div>
+
+</div>
+</section>
+
+<!-- TIPS -->
+<section class="tips">
+  <h2>Pratik İpuçları</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h4>👟 Ayakkabı</h4>
+      <p>Rahat yürüyüş ayakkabısı şart. Cumalıkızık'ta Arnavut kaldırımı, Tophane'de yokuş, teleferikte doğa yürüyüşü var.</p>
+    </div>
+    <div class="tip-card">
+      <h4>💰 Nakit</h4>
+      <p>Cumalıkızık tezgâhları ve bazı küçük kebapçılar kart almayabilir. Yanınızda nakit bulundurun.</p>
+    </div>
+    <div class="tip-card">
+      <h4>📸 Fotoğraf</h4>
+      <p>En iyi kareler: Cumalıkızık sokakları (sabah ışığı), Tophane manzarası (gün batımı), Yeşil Türbe (her saat).</p>
+    </div>
+    <div class="tip-card">
+      <h4>🎁 Hediyeler</h4>
+      <p>Kestane şekeri (Kafkas), ipek eşarp (Koza Han), el yapımı reçel (Cumalıkızık), ebru sanatı (Irgandı).</p>
+    </div>
+    <div class="tip-card">
+      <h4>📞 Teleferik</h4>
+      <p>Son biniş saatini önceden teyit edin: 0444 6345. Genelde 19:00'a kadar açık. İkinci etap mevsime göre kapalı olabilir.</p>
+    </div>
+    <div class="tip-card">
+      <h4>🅿️ Park</h4>
+      <p>Cumalıkızık: köy girişinde otopark (ücretli). Merkez: Koza Han çevresi veya Setbaşı otopark. Teleferik: istasyon otoparkı.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Bursa Günübirlik Gezi Rotası · <strong>28 Mart 2026</strong> · Hazırlayan: Claude AI</p>
+  <p style="margin-top:.5rem;font-size:.7rem">700 yıllık tarihi tek bir güne sığdıran rota</p>
+</footer>
+
+</body>
+</html>
